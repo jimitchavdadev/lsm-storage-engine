@@ -1,0 +1,5 @@
+[package]
+name = "lsm-storage-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Crash-safe disk-backed LSM-tree storage engine with WAL, SSTables, Bloom filters, compaction, and SIGKILL verification"
