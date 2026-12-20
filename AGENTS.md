@@ -16,3 +16,4 @@ When opening this repository in a new session:
 - `write-amplification`
 - `clocks-and-time`
 - `isolation-anomalies`
+- `e2e-testing-patterns`
