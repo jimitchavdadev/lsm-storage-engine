@@ -32,6 +32,14 @@
       "source": "apollographql/skills",
       "sourceType": "github"
     },
+    "technical-writing": {
+      "commit": "d6c17be81adad54ee9b0fc90af54e3817846011d",
+      "computedHash": "b11a3fc8b32b1f6eb7478d9d4baff76e88a23a2d585099de39865bf7dd72a6a2",
+      "installMode": "copy",
+      "skillPath": "plugins/technical-writer/skills/technical-writing/SKILL.md",
+      "source": "riekelt/technical-writer",
+      "sourceType": "github"
+    },
     "write-amplification": {
       "commit": "35766f5523b532a7d4dbfaa951fd74451abda7f0",
       "computedHash": "561c2d308212d752a5e7bd8b32d95b99dc4000b795d298f9261b3d50a4bc6dcd",

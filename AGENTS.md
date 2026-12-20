@@ -17,3 +17,4 @@ When opening this repository in a new session:
 - `clocks-and-time`
 - `isolation-anomalies`
 - `e2e-testing-patterns`
+- `technical-writing`
