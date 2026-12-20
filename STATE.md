@@ -1,14 +1,15 @@
 # Project State — `lsm-storage-engine`
 
-- **Status**: Phase 1 Complete (Scaffold, docs, skills on `main`; ready to branch for Phase 2–4)
-- **Active Branch**: `main`
-- **Last Verified Command**: `npx skills add` audit checks passed
-- **Folder Size Cap**: < 1 GB (currently < 1 MB)
+- **Status**: Phases 1–4 Complete, `SIGKILL` crash-verified, and merged to `main`
+- **Active Branch**: `main` (merged from `feat/implementation-phases`)
+- **Last Verified Commands**:
+  - `cargo test`: 3/3 passed (`test_wal_torn_tail_recovery`, `test_flush_compaction_tombstones_and_scan`, `test_sigkill_mid_write_and_compaction_survivability` across 3 real `SIGKILL` crash cycles)
+  - `cargo run --release -- demo --dir /tmp/lsm-demo-run --keys 2000`: `140691 ops/s | levels=[2, 6, 0] | WA=3.60x`
+- **Folder Size Cap**: < 1 GB (currently `28M` including `target/`)
 
 ## Where We Left Off
-Project scaffold, documentation, and local skills (`rust-best-practices`, `write-amplification`, `clocks-and-time`, `isolation-anomalies`) are ready. Next step is branching from `main` to implement the WAL, MemTable, SSTables + Bloom filters, atomic Manifest + compaction, and `SIGKILL` crash-safety verification.
+Crash-safe disk-backed LSM-tree storage engine (WAL with CRC32 + torn-tail truncation, MemTable, SSTables with sparse index + Bloom filter, atomic Manifest, L0->L1 compaction, range scan, and `SIGKILL` chaos tests) is complete and verified.
 
-## Resume Checklist
-1. Read `PLAN.md` and check current git branch (`git status && git branch -a`).
-2. Run `cargo test` (includes subprocess `SIGKILL` crash tests).
-3. Inspect `.agents/skills/` for write-amplification and durability guidelines.
+## Resume Checklist & Next Ideas
+1. Run `cargo test` to run WAL recovery, compaction, and multi-cycle `SIGKILL` crash tests.
+2. Next ideas: L1->L2 multi-level compaction, block compression (LZ4/Snappy from scratch), and concurrent readers via `Arc` superversion snapshots.
